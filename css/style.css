@@ -2195,26 +2195,47 @@ p {
   margin-top: 0;
 }
 
-.area-other-prefectures {
-  margin-top: 0.65rem;
-  border-top: 1px solid rgba(34, 34, 34, 0.08);
-  padding-top: 0.65rem;
+.area-all-prefectures {
+  display: grid;
+  gap: 0.8rem;
 }
 
-.area-other-prefectures summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  color: var(--clr-text-main);
-  font-size: 0.82rem;
+.area-all-button {
+  justify-self: start;
+}
+
+.area-prefecture-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.area-prefecture-group {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(34, 34, 34, 0.07);
+  border-radius: 14px;
+  background: var(--clr-bg-soft, #fafafa);
+}
+
+.area-prefecture-group > span {
+  color: var(--clr-text-muted);
+  font-size: 0.72rem;
   font-weight: 800;
-  cursor: pointer;
 }
 
-.area-other-prefectures .area-region-row {
-  margin-top: 0.55rem;
-  margin-bottom: 0;
+.area-prefecture-group .area-region-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.area-prefecture-group .city-btn {
+  min-height: 40px;
+  padding: 0.5rem 0.7rem;
 }
 
 .area-map-group {
@@ -2364,6 +2385,17 @@ p {
 
   .area-map-group {
     grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .area-prefecture-groups {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .area-prefecture-group {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    align-items: start;
+    padding: 0.6rem;
   }
 
   .area-region-row,

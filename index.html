@@ -592,29 +592,56 @@
           <div class="area-prefecture-selector">
             <div class="area-map-options">
               <div class="area-choice-heading">
-                <div><strong>都道府県を選ぶ</strong><span>数字は掲載教室数</span></div>
+                <div><strong>都道府県を選ぶ</strong><span>掲載中の都道府県を、全国の地域順に表示しています</span></div>
               </div>
-              <div class="filters area-region-row" aria-label="掲載中の都道府県">
-                <button class="filter-btn city-btn active" data-city="all">すべて</button>
-                <button class="filter-btn city-btn" data-city="愛媛県">愛媛県</button>
-                <button class="filter-btn city-btn" data-city="香川県">香川県</button>
-                <button class="filter-btn city-btn" data-city="徳島県">徳島県</button>
-                <button class="filter-btn city-btn" data-city="高知県">高知県</button>
-                <button class="filter-btn city-btn" data-city="岡山県">岡山県</button>
-              </div>
-              <details class="area-other-prefectures" id="area-other-prefectures">
-                <summary>その他の都道府県を見る</summary>
-                <div class="filters area-region-row" aria-label="その他の掲載都道府県">
-                  <button class="filter-btn city-btn" data-city="神奈川県">神奈川県</button>
-                  <button class="filter-btn city-btn" data-city="東京都">東京都</button>
-                  <button class="filter-btn city-btn" data-city="新潟県">新潟県</button>
-                  <button class="filter-btn city-btn" data-city="愛知県">愛知県</button>
-                  <button class="filter-btn city-btn" data-city="埼玉県">埼玉県</button>
-                  <button class="filter-btn city-btn" data-city="千葉県">千葉県</button>
-                  <button class="filter-btn city-btn" data-city="大阪府">大阪府</button>
-                  <button class="filter-btn city-btn" data-city="大分県">大分県</button>
+              <div class="area-all-prefectures">
+                <button class="filter-btn city-btn active area-all-button" data-city="all">全国の掲載教室</button>
+                <div class="area-prefecture-groups" aria-label="掲載中の都道府県">
+                  <div class="area-prefecture-group">
+                    <span>関東</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="埼玉県">埼玉県</button>
+                      <button class="filter-btn city-btn" data-city="千葉県">千葉県</button>
+                      <button class="filter-btn city-btn" data-city="東京都">東京都</button>
+                      <button class="filter-btn city-btn" data-city="神奈川県">神奈川県</button>
+                    </div>
+                  </div>
+                  <div class="area-prefecture-group">
+                    <span>中部</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="新潟県">新潟県</button>
+                      <button class="filter-btn city-btn" data-city="愛知県">愛知県</button>
+                    </div>
+                  </div>
+                  <div class="area-prefecture-group">
+                    <span>近畿</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="大阪府">大阪府</button>
+                    </div>
+                  </div>
+                  <div class="area-prefecture-group">
+                    <span>中国</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="岡山県">岡山県</button>
+                    </div>
+                  </div>
+                  <div class="area-prefecture-group">
+                    <span>四国</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="徳島県">徳島県</button>
+                      <button class="filter-btn city-btn" data-city="香川県">香川県</button>
+                      <button class="filter-btn city-btn" data-city="愛媛県">愛媛県</button>
+                      <button class="filter-btn city-btn" data-city="高知県">高知県</button>
+                    </div>
+                  </div>
+                  <div class="area-prefecture-group">
+                    <span>九州</span>
+                    <div class="filters area-region-row">
+                      <button class="filter-btn city-btn" data-city="大分県">大分県</button>
+                    </div>
+                  </div>
                 </div>
-              </details>
+              </div>
             </div>
           </div>
           <div class="area-city-panel" id="area-city-panel" hidden>
