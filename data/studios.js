@@ -3849,6 +3849,18 @@ const studios = [
     features: { beginnerFriendly: '〇', kidsClass: false, adultClass: true }, trial: '入会金・体験レッスンの設定なし。講習ごとの条件・申込は公式ページで確認',
     imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80', link: 'https://vi5-salon.vercel.app/#school', sourceNote: '掲載依頼および公式講習ページの所在地・講習内容・料金・資格条件を2026-10-07確認。未設定の開催日・入会金・体験は補完せず掲載',
     prefecture: '大阪府', addressLocality: '大阪市北区'
+  },
+  {
+    id: 'school-cram-online-jishinjuku-place', listingType: 'school', name: '自伸塾PLACE',
+    description: '中学生を対象に、Zoomで全国から受講できるオンライン学習サポート塾です。高校生・大学生のコーチが、学習アプリ「はやべん」「michi」の記録を見ながら、学習習慣づくりや質問対応、目標設定を支援します。',
+    category: 'CramSchool', city: 'オンライン', area: '全国対応', access: 'Zoomによるオンライン指導／全国から受講可能',
+    genres: ['CramSchool', 'JuniorHigh', 'Online', 'Group'], learningNeeds: ['kids_lessons', 'school_study', 'study_habits', 'online_learning'], decisionFactors: ['online_available', 'price_clarity', 'trial_available', 'class_content'],
+    fitSummary: '一人では勉強が続きにくく、身近なコーチの伴走を受けながら自分で学ぶ習慣を身につけたい中学生向け', checkpoints: ['希望する曜日・時間の開講枠', '週の受講回数', '無料体験での指導方法と相性'],
+    schedule: '開講曜日・時間は無料体験申込時に確認',
+    pricing: { system: '月謝制', minPrice: 7000, note: '週1回 月7,000円／週2回 月13,500円／週3回 月20,000円／週4回 月26,500円／週5回 月33,000円。入会金0円、はやべん・michi利用料込み' },
+    features: { beginnerFriendly: '◎', kidsClass: true, adultClass: false, online: true }, trial: '無料体験あり。公式フォームまたはLINEから相談',
+    imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80', link: 'https://imamirai-school.com/place/', sourceNote: '教室掲載依頼を起点に、公式サイトの現行名称・対象・オンライン形式・料金・無料体験情報を2026-12-08確認。申請時の「自伸塾 流山校」は常設校として確認できないため掲載せず、現在案内されている自伸塾PLACEを掲載',
+    prefecture: '', addressLocality: 'オンライン'
   }
 ];
 
