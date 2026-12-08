@@ -3873,6 +3873,30 @@ const studios = [
     features: { parking: true, beginnerFriendly: '◎', kidsClass: false, adultClass: true, womenOnly: true }, trial: '体験レッスン50分3,300円（税込）。マシンピラティスのみ・カウンセリング時間を含む',
     imageUrl: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80', link: 'https://pilarizm.com/', sourceNote: '掲載依頼および公式サイトの所在地・女性専用・プログラム・料金・体験・駐車場・妊娠産後対応情報を2026-12-08確認',
     prefecture: '茨城県', addressLocality: '境町'
+  },
+  {
+    id: 'school-nail-hiratsuka-curar', listingType: 'school', name: 'CURAR NAIL SCHOOL 平塚校',
+    description: '平塚市紅谷町にある、サロンワークに特化したネイルスクールです。現役ネイリストによる最大1対2の少人数指導で、未経験者やブランクのある方も、接客・時間配分・モデル施術など現場で必要な技術を実践中心に学べます。',
+    category: 'Art', city: '平塚市', area: '紅谷町・平塚駅周辺', access: '神奈川県平塚市紅谷町2-27 3F',
+    genres: ['Nail', 'Beauty', 'Professional', 'Adult', 'Private', 'Online'], learningNeeds: ['adult_lessons', 'professional_skills', 'beauty_learning', 'online_learning'], decisionFactors: ['teacher_fit', 'price_clarity', 'class_size', 'career_support'],
+    fitSummary: '平塚市で、セルフネイルの基礎からサロン就職・開業につながる実践的な技術まで少人数で学びたい大人向け', checkpoints: ['希望コースと卒業時の目標', '受講期間・予約可能な時間', 'モデル練習や就職・開業支援の利用条件'],
+    schedule: '9:00〜21:00／年末年始休み',
+    pricing: { system: 'コース制', minPrice: 33000, note: '通学1DAY 33,000円／セルフネイル全6回110,000円／ベーシック全15回379,500円／アドバンス全20回484,000円。教材費は原則不要。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true, online: true }, trial: '無料カウンセリングあり。体験レッスンの案内は公式サイトで確認できないため、1DAYコースとの違いを相談',
+    imageUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80', link: 'https://curarschool.com/', sourceNote: '掲載依頼および公式サイトの所在地・開校時間・指導形態・コース・料金・無料カウンセリング・オンライン対応情報を2026-12-08確認',
+    prefecture: '神奈川県', addressLocality: '平塚市'
+  },
+  {
+    id: 'school-nail-fujisawa-curar', listingType: 'school', name: 'CURAR NAIL SCHOOL 藤沢校',
+    description: '藤沢市鵠沼石上にある、サロンワークに特化したネイルスクールです。現役ネイリストによる最大1対2の少人数指導で、未経験者やブランクのある方も、接客・時間配分・モデル施術など現場で必要な技術を実践中心に学べます。',
+    category: 'Art', city: '藤沢市', area: '鵠沼石上・藤沢駅周辺', access: '神奈川県藤沢市鵠沼石上1-2-10 3F',
+    genres: ['Nail', 'Beauty', 'Professional', 'Adult', 'Private', 'Online'], learningNeeds: ['adult_lessons', 'professional_skills', 'beauty_learning', 'online_learning'], decisionFactors: ['teacher_fit', 'price_clarity', 'class_size', 'career_support'],
+    fitSummary: '藤沢市で、セルフネイルの基礎からサロン就職・開業につながる実践的な技術まで少人数で学びたい大人向け', checkpoints: ['希望コースと卒業時の目標', '受講期間・予約可能な時間', 'モデル練習や就職・開業支援の利用条件'],
+    schedule: '9:00〜21:00／年末年始休み',
+    pricing: { system: 'コース制', minPrice: 33000, note: '通学1DAY 33,000円／セルフネイル全6回110,000円／ベーシック全15回379,500円／アドバンス全20回484,000円。教材費は原則不要。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true, online: true }, trial: '無料カウンセリングあり。体験レッスンの案内は公式サイトで確認できないため、1DAYコースとの違いを相談',
+    imageUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80', link: 'https://curarschool.com/', sourceNote: '掲載依頼および公式サイトの所在地・開校時間・指導形態・コース・料金・無料カウンセリング・オンライン対応情報を2026-12-08確認',
+    prefecture: '神奈川県', addressLocality: '藤沢市'
   }
 ];
 
@@ -3886,6 +3910,8 @@ const studioPrefectureByCity = Object.freeze({
   '宇和島市': '愛媛県',
   '横浜市青葉区': '神奈川県',
   '横浜市都筑区': '神奈川県',
+  '平塚市': '神奈川県',
+  '藤沢市': '神奈川県',
   '岸和田市': '大阪府',
   '岡山市': '岡山県',
   '倉敷市': '岡山県',
