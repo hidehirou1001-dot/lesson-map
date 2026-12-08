@@ -3861,6 +3861,18 @@ const studios = [
     features: { beginnerFriendly: '◎', kidsClass: true, adultClass: false, online: true }, trial: '無料体験あり。公式フォームまたはLINEから相談',
     imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80', link: 'https://imamirai-school.com/place/', sourceNote: '教室掲載依頼を起点に、公式サイトの現行名称・対象・オンライン形式・料金・無料体験情報を2026-12-08確認。申請時の「自伸塾 流山校」は常設校として確認できないため掲載せず、現在案内されている自伸塾PLACEを掲載',
     prefecture: '', addressLocality: 'オンライン'
+  },
+  {
+    id: 'school-pilates-sakai-pilarizm', listingType: 'school', name: 'PilaRizm（ピラリズム）',
+    description: '茨城県境町にある女性専用・完全予約制のピラティススタジオです。マシンピラティスで姿勢を整えたあとに、音楽に合わせたスタジオレッスンで身体を動かすプログラムを用意し、初心者や妊娠・産後の方も条件に応じて相談できます。',
+    category: 'Yoga', city: '境町', area: '下小橋・国道354号周辺', access: '茨城県猿島郡境町下小橋133-3／店舗前に無料駐車場あり',
+    genres: ['Pilates', 'Fitness', 'Adult', 'WomenOnly', 'Maternity'], learningNeeds: ['adult_lessons', 'fitness_training', 'health_conditioning'], decisionFactors: ['teacher_fit', 'price_clarity', 'trial_available', 'parking'],
+    fitSummary: '境町周辺で、女性専用の環境でマシンピラティスと運動を組み合わせて姿勢や体力を整えたい大人向け', checkpoints: ['希望日時の予約枠', '月額・単発・ペアプランの違い', '妊娠・産後の場合の参加条件'],
+    schedule: '予約可能時間は公式LINEで案内／完全予約制',
+    pricing: { system: '月額・単発制', minPrice: 7000, note: 'マタニティピラティス50分7,000円／マシンピラティス単発50分13,000円／月額メンテナンス通常25,000円〜。入会金・事務手数料・年会費0円。キャンペーン料金・定員は公式サイトで確認' },
+    features: { parking: true, beginnerFriendly: '◎', kidsClass: false, adultClass: true, womenOnly: true }, trial: '体験レッスン50分3,300円（税込）。マシンピラティスのみ・カウンセリング時間を含む',
+    imageUrl: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80', link: 'https://pilarizm.com/', sourceNote: '掲載依頼および公式サイトの所在地・女性専用・プログラム・料金・体験・駐車場・妊娠産後対応情報を2026-12-08確認',
+    prefecture: '茨城県', addressLocality: '境町'
   }
 ];
 
@@ -3911,6 +3923,7 @@ const studioPrefectureByCity = Object.freeze({
   '豊島区': '東京都',
   '福生市': '東京都',
   '柏市': '千葉県',
+  '境町': '茨城県',
   '北島町': '徳島県',
   '鳴門市': '徳島県',
   '藍住町': '徳島県'
