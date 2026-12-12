@@ -3897,6 +3897,18 @@ const studios = [
     features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true, online: true }, trial: '無料カウンセリングあり。体験レッスンの案内は公式サイトで確認できないため、1DAYコースとの違いを相談',
     imageUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80', link: 'https://curarschool.com/', sourceNote: '掲載依頼および公式サイトの所在地・開校時間・指導形態・コース・料金・無料カウンセリング・オンライン対応情報を2026-12-08確認',
     prefecture: '神奈川県', addressLocality: '藤沢市'
+  },
+  {
+    id: 'school-cooking-kawasaki-pantoanata', listingType: 'school', name: '新百合ヶ丘パん教室 パんトアナタ',
+    description: '公式Instagramで「新百合ヶ丘パん教室」として案内されているパン教室です。レッスン内容、開催日、対象、料金、会場の詳細は、申込み前に公式Instagramまたは公式LINEで確認してください。',
+    category: 'Cooking', city: '川崎市麻生区', area: '新百合ヶ丘周辺', access: '川崎市麻生区・新百合ヶ丘周辺（会場詳細は公式案内で確認）',
+    genres: ['Cooking', 'Bread', 'Baking'], decisionFactors: ['class_content', 'schedule_fit', 'price_clarity'],
+    fitSummary: '新百合ヶ丘周辺で、開催内容を確認しながらパン作りを学びたい人向け', checkpoints: ['レッスン内容と対象', '開催日・会場', '受講料・材料費・持ち物'],
+    pricing: { system: 'レッスン別', minPrice: 0, note: '料金は公式Instagram・公式LINEで確認' },
+    features: { parking: false, beginnerFriendly: '要確認', kidsClass: false, adultClass: false }, trial: '体験・単発参加の有無は公式案内で確認',
+    imageUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80', link: 'https://www.instagram.com/pantoanata.pankyoushitsu/',
+    sourceNote: '掲載依頼および申請された公式LINE・公式Instagramの公開プロフィールを2026-12-12確認。Instagram表示名「新百合ヶ丘パん教室 パんトアナタ」を確認。レッスン内容・対象・料金・会場詳細は公開プロフィールから確認できないため補完せず掲載',
+    prefecture: '神奈川県', addressLocality: '川崎市麻生区'
   }
 ];
 
@@ -3910,6 +3922,7 @@ const studioPrefectureByCity = Object.freeze({
   '宇和島市': '愛媛県',
   '横浜市青葉区': '神奈川県',
   '横浜市都筑区': '神奈川県',
+  '川崎市麻生区': '神奈川県',
   '平塚市': '神奈川県',
   '藤沢市': '神奈川県',
   '岸和田市': '大阪府',
