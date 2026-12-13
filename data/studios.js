@@ -3909,6 +3909,105 @@ const studios = [
     imageUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80', link: 'https://www.instagram.com/pantoanata.pankyoushitsu/',
     sourceNote: '掲載依頼および申請された公式LINE・公式Instagramの公開プロフィールを2026-12-12確認。Instagram表示名「新百合ヶ丘パん教室 パんトアナタ」を確認。レッスン内容・対象・料金・会場詳細は公開プロフィールから確認できないため補完せず掲載',
     prefecture: '神奈川県', addressLocality: '川崎市麻生区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-daimyo', listingType: 'school', name: '福岡ダンススクールブライト 大名スタジオ',
+    description: '福岡市中央区大名にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。K-POPやアイドルダンスのクラスを案内しています。',
+    category: 'Dance', city: '福岡市中央区', area: '大名・赤坂駅周辺', access: '福岡市中央区大名1-5-5 月光ビル3階／赤坂駅から徒歩6分',
+    genres: ['K-POP', 'Idol', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'class_size'],
+    fitSummary: '大名・赤坂周辺で、少人数の初心者向けK-POPやアイドルダンスを習いたい中学生以上向け', checkpoints: ['希望ジャンルとクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/daimyo/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '福岡市中央区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-kurosaki', listingType: 'school', name: '福岡ダンススクールブライト 黒崎スタジオ',
+    description: '北九州市八幡西区にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。平日夜のK-POPクラスを案内しています。',
+    category: 'Dance', city: '北九州市八幡西区', area: '岡田町・黒崎駅周辺', access: '北九州市八幡西区岡田町1-44／黒崎駅から徒歩7分',
+    genres: ['K-POP', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'class_size'],
+    fitSummary: '黒崎駅周辺で、仕事帰りに初心者向けK-POPを少人数で習いたい中学生以上向け', checkpoints: ['曜日・時間・空き状況', '月謝・入会時費用', '振替条件'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/kurosaki/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '北九州市八幡西区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-kokura-2', listingType: 'school', name: '福岡ダンススクールブライト 小倉スタジオ2号店',
+    description: '北九州市小倉北区浅野にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。K-POPとJ-POPアイドルのクラスを案内しています。',
+    category: 'Dance', city: '北九州市小倉北区', area: '浅野・小倉駅周辺', access: '北九州市小倉北区浅野2-18-30／小倉駅北口から徒歩6分',
+    genres: ['K-POP', 'J-POP', 'Idol', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'class_size'],
+    fitSummary: '小倉駅周辺で、初心者向けK-POPやJ-POPアイドルダンスを少人数で習いたい中学生以上向け', checkpoints: ['希望ジャンルとクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/kokura-2/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '北九州市小倉北区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-kokura', listingType: 'school', name: '福岡ダンススクールブライト 小倉スタジオ',
+    description: '北九州市小倉北区浅野にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。小学生向けと中学生以上向けのK-POPクラスを案内しています。',
+    category: 'Dance', city: '北九州市小倉北区', area: '浅野・小倉駅周辺', access: '北九州市小倉北区浅野2丁目10-13／小倉駅北口から徒歩3分',
+    genres: ['K-POP', 'Kids', 'Beginner', 'Adult'], learningNeeds: ['kids_lessons', 'adult_lessons'], decisionFactors: ['age_fit', 'beginner_friendly', 'schedule_fit'],
+    fitSummary: '小倉駅周辺で、小学生または中学生以上が初心者向けK-POPを少人数で習いたい人向け', checkpoints: ['年齢に合うクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 7700, note: '小学生：月4回7,700円／中学生以上：月4回11,000円／体験1,000円。入会金・初回事務手数料あり。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: true, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/kokura/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、年齢別クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '北九州市小倉北区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-kashii', listingType: 'school', name: '福岡ダンススクールブライト 香椎スタジオ',
+    description: '福岡市東区香椎駅前にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。開講クラスと最新スケジュールは公式サイトで確認できます。',
+    category: 'Dance', city: '福岡市東区', area: '香椎駅前', access: '福岡市東区香椎駅前1-17-48 2F／JR香椎駅から徒歩2分・西鉄香椎駅から徒歩3分',
+    genres: ['Dance', 'Beginner'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'access'],
+    fitSummary: '香椎駅周辺で、初心者向けダンスの開講クラスを確認して始めたい人向け', checkpoints: ['開講状況と対象', 'ジャンル・曜日・時間', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 7700, note: '共通料金は小学生月7,700円・中学生以上月11,000円。香椎の開講対象と最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: false }, trial: '体験レッスンは共通案内1,000円。香椎の対象クラス・受付状況は公式サイトで確認',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/kashii/',
+    sourceNote: '掲載依頼および公式サイトの所在地・アクセス・初心者向け少人数制・共通料金を2026-12-13確認。香椎の対象・開講クラスは補完せず公式確認事項として掲載', prefecture: '福岡県', addressLocality: '福岡市東区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-nishijin', listingType: 'school', name: '福岡ダンススクールブライト 西新スタジオ',
+    description: '福岡市早良区西新にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。小学生向けと中学生以上向けのK-POPクラスを案内しています。',
+    category: 'Dance', city: '福岡市早良区', area: '西新駅周辺', access: '福岡市早良区西新2-6-3／西新駅7番出口から徒歩2分',
+    genres: ['K-POP', 'Kids', 'Beginner', 'Adult'], learningNeeds: ['kids_lessons', 'adult_lessons'], decisionFactors: ['age_fit', 'beginner_friendly', 'schedule_fit'],
+    fitSummary: '西新駅周辺で、小学生または中学生以上が初心者向けK-POPを少人数で習いたい人向け', checkpoints: ['年齢に合うクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 7700, note: '小学生：月4回7,700円／中学生以上：月4回11,000円／体験1,000円。入会金・初回事務手数料あり。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: true, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/nishijin/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、年齢別クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '福岡市早良区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-hakata', listingType: 'school', name: '福岡ダンススクールブライト 博多スタジオ',
+    description: '福岡市博多区店屋町にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。K-POPとヒップホップのクラスを案内しています。',
+    category: 'Dance', city: '福岡市博多区', area: '店屋町・中洲川端駅周辺', access: '福岡市博多区店屋町5-3 島塚ビル／中洲川端駅から徒歩3分',
+    genres: ['K-POP', 'HIPHOP', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'access'],
+    fitSummary: '中洲川端・博多周辺で、初心者向けK-POPやヒップホップを少人数で習いたい中学生以上向け', checkpoints: ['希望ジャンルとクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/hakata/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '福岡市博多区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-tenjin-2', listingType: 'school', name: '福岡ダンススクールブライト 天神スタジオ2号店',
+    description: '福岡市中央区天神にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。K-POPとアイドルダンスのクラスを案内しています。',
+    category: 'Dance', city: '福岡市中央区', area: '天神3丁目・天神駅周辺', access: '福岡市中央区天神3-9-10 天神松井ビル／天神駅西1出口から徒歩8分',
+    genres: ['K-POP', 'Idol', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'access'],
+    fitSummary: '天神駅周辺で、初心者向けK-POPやアイドルダンスを少人数で習いたい中学生以上向け', checkpoints: ['希望ジャンルとクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/tenjin-2/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '福岡市中央区'
+  },
+  {
+    id: 'school-dance-fukuoka-bright-tenjin', listingType: 'school', name: '福岡ダンススクールブライト 天神スタジオ',
+    description: '福岡市中央区那の津にある、ダンス未経験者・初心者向けの少人数制ダンススクールです。アイドル、J-POP、ヒップホップのクラスを案内しています。',
+    category: 'Dance', city: '福岡市中央区', area: '那の津・天神駅周辺', access: '福岡市中央区那の津1-3-7／天神駅東1a出口から徒歩8分',
+    genres: ['J-POP', 'HIPHOP', 'Idol', 'Beginner', 'Adult'], learningNeeds: ['adult_lessons'], decisionFactors: ['beginner_friendly', 'schedule_fit', 'access'],
+    fitSummary: '天神・那の津周辺で、初心者向けJ-POP・ヒップホップ・アイドルダンスを少人数で習いたい中学生以上向け', checkpoints: ['希望ジャンルとクラス', '曜日・時間・空き状況', '月謝・入会時費用'],
+    pricing: { system: '月謝制', minPrice: 11000, note: '中学生以上：月4回11,000円／体験1,000円／入会金11,000円・初回事務手数料1,100円。最新条件は公式サイトで確認' },
+    features: { beginnerFriendly: '◎', kidsClass: false, adultClass: true }, trial: '体験レッスン1,000円、見学無料',
+    imageUrl: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80', link: 'https://dance-fukuoka-bright.com/studio/tenjin/',
+    sourceNote: '掲載依頼および公式サイトの初心者向け少人数制、所在地、アクセス、クラス、共通料金、体験情報を2026-12-13確認', prefecture: '福岡県', addressLocality: '福岡市中央区'
   }
 ];
 
@@ -3925,6 +4024,12 @@ const studioPrefectureByCity = Object.freeze({
   '川崎市麻生区': '神奈川県',
   '平塚市': '神奈川県',
   '藤沢市': '神奈川県',
+  '福岡市中央区': '福岡県',
+  '福岡市東区': '福岡県',
+  '福岡市早良区': '福岡県',
+  '福岡市博多区': '福岡県',
+  '北九州市小倉北区': '福岡県',
+  '北九州市八幡西区': '福岡県',
   '岸和田市': '大阪府',
   '岡山市': '岡山県',
   '倉敷市': '岡山県',
