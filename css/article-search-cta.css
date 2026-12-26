@@ -1,0 +1,35 @@
+/* Article-to-search pilot: keep navigation in normal document flow. */
+.article-search-cta {
+  margin: 1.5rem 0;
+  padding: 1.15rem;
+  border: 1px solid rgba(34,34,34,.12);
+  border-radius: 18px;
+  background: #fff;
+}
+.article-search-cta h2 { margin:0 0 .45rem; }
+.article-search-cta p { margin:0 0 .85rem; }
+.article-search-cta-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+  justify-content:flex-start;
+}
+.article-search-cta-actions .btn,
+.article-cta-panel .article-search-primary {
+  min-height:44px;
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+  box-sizing:border-box;
+}
+.article-search-cta-actions .btn:focus-visible,
+.article-search-primary:focus-visible {
+  outline:3px solid currentColor;
+  outline-offset:3px;
+}
+@media (max-width: 600px) {
+  .article-search-cta { padding:1rem; }
+  .article-search-cta-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .article-search-cta-actions .btn,
+  .article-cta-panel .article-search-primary { width:100%; }
+}
