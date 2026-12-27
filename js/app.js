@@ -820,7 +820,7 @@ function getTrialStatus(studio) {
         studio.trial || ''
     ].join(' ');
 
-    if (/無料体験/.test(text)) return '無料体験あり';
+    if (/無料(?:プログラミング)?体験/.test(text)) return '無料体験あり';
     if (/体験|見学/.test(text)) return '体験案内あり';
     return '体験案内の記載なし';
 }
