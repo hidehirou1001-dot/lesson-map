@@ -890,14 +890,14 @@
       </details>
 
       <div class="finder-results-cta" id="finder-results-cta" hidden>
-        <span class="finder-results-count" id="finder-results-count" aria-live="polite">該当する教室 0件</span>
+        <span class="finder-results-count" id="finder-results-count" aria-live="polite">掲載教室を表示中</span>
         <button class="btn btn-primary finder-results-cta-btn" id="finder-results-cta-btn" type="button">検索結果を見る</button>
       </div>
     </div>
   </section>
 
   <!-- Studio Results Grid -->
-  <section class="section container" id="results-zone" hidden>
+  <section class="section container" id="results-zone">
     <div class="results-toolbar">
       <div class="results-toolbar-copy">
         <h2 class="results-title">あなたに合いそうな学び</h2>
@@ -934,10 +934,7 @@
     </button>
 
     <!-- Cards will be injected here by app.js -->
-    <div id="studios-grid" class="grid-3">
-      <!-- Loading state (optional) -->
-      <p style="grid-column: 1/-1; text-align: center; color: var(--clr-text-muted);">スタジオを読み込んでいます...</p>
-    </div>
+    <div id="studios-grid" class="grid-3"></div>
 
     <details class="compact-accordion-item results-support-accordion">
       <summary class="compact-accordion-trigger">

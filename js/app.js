@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         runSafely('renderDataPopularCategories', () => renderDataPopularCategories(window.studiosData));
         runSafely('initCategoryCounts', () => initCategoryCounts(window.studiosData));
         runSafely('initAreaCounts', () => initAreaCounts(window.studiosData));
-        runSafely('renderStudios', () => renderStudios(window.studiosData));
+        runSafely('renderStudios', () => renderStudios(getInitialFeaturedStudios(window.studiosData)));
         runSafely('initSearch', initSearch);
         runSafely('initFilters', initFilters);
         runSafely('initHeroKeywordSearch', initHeroKeywordSearch);
@@ -537,8 +537,10 @@ function renderStudios(data) {
     grid.innerHTML = ''; // Clear existing
 
     if (data.length === 0) {
-        grid.innerHTML = getNoResultsMarkup(getSparseAreaContext(data.length));
+        grid.innerHTML = getNoResultsMarkup(getSparseAreaContext(data.length), getRelaxationSuggestions());
         bindSparseAreaActions(grid);
+        bindRelaxationActions(grid);
+        renderEmptyOnlinePrograms(grid);
         const resetBtn = grid.querySelector('[data-empty-reset]');
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
@@ -635,6 +637,11 @@ function renderStudios(data) {
         }
     });
 
+    if (sparseAreaContext) {
+        grid.insertAdjacentHTML('beforeend', getEmptyOnlineProgramsMarkup());
+        renderEmptyOnlinePrograms(grid);
+    }
+
     if (renderedCount === 0) {
         grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><strong>教室一覧の表示で問題が発生しました。</strong><p>条件をリセットして再読み込みしてください。改善しない場合は別の条件でもお試しください。</p></div>';
     }
@@ -701,7 +708,7 @@ function getSparseAreaNoticeMarkup(context) {
     `;
 }
 
-function getNoResultsMarkup(sparseAreaContext = null) {
+function getNoResultsMarkup(sparseAreaContext = null, suggestions = []) {
     const guides = getRecommendedGuides();
     const guideMarkup = guides.length > 0 ? `
         <div class="empty-state-guides">
@@ -723,11 +730,22 @@ function getNoResultsMarkup(sparseAreaContext = null) {
     const broadenAction = sparseAreaContext ? `
         <button class="btn btn-primary" type="button" data-broaden-area="${sparseAreaContext.prefecture}">${sparseAreaContext.prefecture || '近隣エリア'}の候補を見る</button>
     ` : '';
+    const suggestionMarkup = suggestions.length > 0 ? `
+        <div class="empty-state-suggestions" aria-label="条件を1つ外して再検索">
+            <span>条件を1つ外すと見つかります</span>
+            ${suggestions.map(suggestion => `
+                <button class="btn btn-outline empty-state-suggestion" type="button" data-relax-filter="${suggestion.key}">
+                    ${escapeSearchMarkup(suggestion.label)}を外す <strong>${suggestion.count}件</strong>
+                </button>
+            `).join('')}
+        </div>
+    ` : '';
 
     return `
         <div class="empty-state empty-state-extended" style="grid-column: 1/-1;">
             <strong>${title}</strong>
             <p>${description}</p>
+            ${suggestionMarkup}
             <div class="empty-state-actions">
                 ${broadenAction}
                 <button class="btn btn-outline" type="button" data-empty-reset>条件をリセット</button>
@@ -735,7 +753,39 @@ function getNoResultsMarkup(sparseAreaContext = null) {
             </div>
             ${guideMarkup}
         </div>
+        ${getEmptyOnlineProgramsMarkup()}
     `;
+}
+
+function escapeSearchMarkup(value) {
+    return String(value || '').replace(/[&<>'"]/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    })[character]);
+}
+
+function getEmptyOnlineProgramsMarkup() {
+    return `
+        <aside class="empty-online-programs" data-empty-online-programs style="grid-column: 1/-1;">
+            <div class="empty-online-programs-head">
+                <div><span>PR・オンライン講座</span><strong>地域に関係なく学べる選択肢</strong></div>
+                <p>通常の教室一覧とは別枠です。広告提携は教室の表示順位に影響しません。</p>
+            </div>
+            <div class="affiliate-learning-grid" data-empty-online-grid></div>
+            <button class="btn btn-outline" type="button" data-empty-reset>条件をリセットして教室一覧へ戻る</button>
+        </aside>
+    `;
+}
+
+function renderEmptyOnlinePrograms(scope) {
+    const container = scope.querySelector('[data-empty-online-grid]');
+    if (!container) return;
+    const programs = Array.isArray(window.affiliatePrograms)
+        ? window.affiliatePrograms.filter(program => program?.active && program?.affiliateUrl).slice(0, 2)
+        : [];
+    programs.forEach(program => container.append(createAffiliateCard(program)));
+    const panel = container.closest('[data-empty-online-programs]');
+    if (panel) panel.hidden = programs.length === 0;
+    panel?.querySelector('[data-empty-reset]')?.addEventListener('click', resetSearchFilters);
 }
 
 function formatPricingSummary(pricing) {
@@ -2211,7 +2261,7 @@ function initSearch() {
         const query = searchInput.value.toLowerCase().trim();
         currentFilterState.searchQuery = query;
         syncSearchInputs(query);
-        applyFilters();
+        scheduleApplyFilters();
         scrollToResultsZone();
     };
 
@@ -2269,6 +2319,45 @@ let currentFilterState = {
     quickFilters: [],
     sort: 'recommended'
 };
+let previousFilterSnapshot = JSON.stringify(currentFilterState);
+let recentFilterChanges = [];
+let scheduledFilterFrame = 0;
+
+function rememberFilterChanges() {
+    const previous = JSON.parse(previousFilterSnapshot);
+    const changed = [];
+    ['category', 'subFilter', 'city', 'area', 'searchQuery'].forEach(key => {
+        if (previous[key] !== currentFilterState[key]) changed.push(key);
+    });
+    const previousQuick = new Set(previous.quickFilters || []);
+    const currentQuick = new Set(currentFilterState.quickFilters || []);
+    new Set([...previousQuick, ...currentQuick]).forEach(key => {
+        if (previousQuick.has(key) !== currentQuick.has(key)) changed.push(`quick:${key}`);
+    });
+    changed.forEach(key => {
+        recentFilterChanges = [...recentFilterChanges.filter(item => item !== key), key].slice(-8);
+    });
+    previousFilterSnapshot = JSON.stringify(currentFilterState);
+}
+
+function resetSearchFilters() {
+    document.getElementById('clear-filters-btn')?.click();
+}
+
+function showResultsSkeleton() {
+    const grid = document.getElementById('studios-grid');
+    if (!grid) return;
+    grid.innerHTML = Array.from({ length: 3 }, () => '<div class="results-skeleton-card" aria-hidden="true"></div>').join('');
+}
+
+function scheduleApplyFilters() {
+    showResultsSkeleton();
+    if (scheduledFilterFrame) window.cancelAnimationFrame(scheduledFilterFrame);
+    scheduledFilterFrame = window.requestAnimationFrame(() => {
+        scheduledFilterFrame = 0;
+        applyFilters();
+    });
+}
 
 const filterLabelMap = {
     Dance: 'ダンス',
@@ -2841,7 +2930,7 @@ function initFilters() {
                 : [...preservedFilters, audience];
             syncAudienceButtons();
             syncHeroQuickSearchControls();
-            applyFilters();
+            scheduleApplyFilters();
         });
     });
 
@@ -2915,7 +3004,7 @@ function initFilters() {
             });
 
             syncAreaSelection(currentFilterState.city);
-            applyFilters();
+            scheduleApplyFilters();
         });
     });
 
@@ -2935,7 +3024,7 @@ function initFilters() {
 
             currentFilterState.subFilter = btn.getAttribute('data-filter');
             syncAreaSelection(currentFilterState.city);
-            applyFilters();
+            scheduleApplyFilters();
         });
     });
 
@@ -2945,14 +3034,14 @@ function initFilters() {
             currentFilterState.city = btn.getAttribute('data-city');
             syncHeroQuickSearchControls();
             syncAreaSelection(currentFilterState.city);
-            applyFilters();
+            scheduleApplyFilters();
         });
     });
 
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             currentFilterState.sort = sortSelect.value;
-            applyFilters();
+            scheduleApplyFilters();
         });
     }
 
@@ -2972,7 +3061,7 @@ function initFilters() {
             syncAdvancedFilterButtons();
             syncHeroQuickSearchControls();
             syncAreaSelection(currentFilterState.city);
-            applyFilters();
+            scheduleApplyFilters();
         });
     });
 
@@ -3020,7 +3109,7 @@ function initFilters() {
             syncAreaSelection('all');
             syncCategoryStatus('all');
             syncSubfilterStatus('all');
-            applyFilters();
+            scheduleApplyFilters();
         });
     }
 
@@ -3041,7 +3130,7 @@ function initFilters() {
             if (!button) return;
             currentFilterState.area = button.getAttribute('data-area') || 'all';
             syncAreaSelection(currentFilterState.city);
-            applyFilters();
+            scheduleApplyFilters();
         });
     }
 }
@@ -3085,7 +3174,7 @@ function initHeroKeywordSearch() {
         const query = input.value.toLowerCase().trim();
         currentFilterState.searchQuery = query;
         syncSearchInputs(query);
-        applyFilters();
+        scheduleApplyFilters();
         window.requestAnimationFrame(scrollToResultsZone);
     });
 }
@@ -3115,7 +3204,7 @@ function initHeroQuickSearch() {
         if (cityButton) cityButton.click();
 
         syncHeroQuickSearchControls();
-        applyFilters();
+        scheduleApplyFilters();
         window.requestAnimationFrame(scrollToResultsZone);
     });
 }
@@ -3196,7 +3285,7 @@ function initLearningDiagnosis() {
         currentFilterState.category = category;
         currentFilterState.city = document.getElementById('hero-quick-city')?.value || 'all';
         syncHeroQuickSearchControls();
-        applyFilters();
+        scheduleApplyFilters();
         window.requestAnimationFrame(scrollToResultsZone);
     });
 }
@@ -3215,14 +3304,11 @@ function scrollToResultsZone() {
     });
 }
 
-/**
- * Applies the current filter state to the studios data
- */
-function applyFilters() {
+function getFilteredStudios(ignoredFilter = '') {
     let filtered = window.studiosData;
 
     // Apply Search Filter
-    if (currentFilterState.searchQuery) {
+    if (currentFilterState.searchQuery && ignoredFilter !== 'searchQuery') {
         const query = currentFilterState.searchQuery;
         const queryTerms = query.split(/[\s\u3000]+/).filter(Boolean);
         filtered = filtered.filter(s => {
@@ -3262,12 +3348,12 @@ function applyFilters() {
     }
 
     // Apply Category Filter
-    if (currentFilterState.category !== 'all') {
+    if (currentFilterState.category !== 'all' && ignoredFilter !== 'category') {
         filtered = filtered.filter(s => s.category === currentFilterState.category);
     }
 
     // Apply Sub-filter (Features or Genres)
-    if (currentFilterState.subFilter !== 'all') {
+    if (currentFilterState.subFilter !== 'all' && ignoredFilter !== 'subFilter') {
         const sf = currentFilterState.subFilter;
         if (sf === 'parking') {
             filtered = filtered.filter(s => s.features.parking);
@@ -3279,23 +3365,100 @@ function applyFilters() {
     }
 
     // Apply City Filter
-    if (currentFilterState.city !== 'all') {
+    if (currentFilterState.city !== 'all' && ignoredFilter !== 'city') {
         const regionCities = cityRegionMap[currentFilterState.city];
         filtered = filtered.filter(s => regionCities ? regionCities.includes(s.city) : s.city === currentFilterState.city);
     }
 
-    if (currentFilterState.area !== 'all') {
+    if (currentFilterState.area !== 'all' && ignoredFilter !== 'area') {
         filtered = filtered.filter(s => s.area === currentFilterState.area);
     }
 
     currentFilterState.quickFilters.forEach(filterKey => {
+        if (ignoredFilter === `quick:${filterKey}`) return;
         filtered = filtered.filter(studio => matchesQuickFilter(studio, filterKey));
     });
 
-    filtered = sortStudios(filtered, currentFilterState.sort);
+    return filtered;
+}
+
+function isInitialFilterState() {
+    return currentFilterState.category === 'all'
+        && currentFilterState.subFilter === 'all'
+        && currentFilterState.city === 'all'
+        && currentFilterState.area === 'all'
+        && currentFilterState.searchQuery === ''
+        && currentFilterState.quickFilters.length === 0
+        && currentFilterState.sort === 'recommended';
+}
+
+function getInitialFeaturedStudios(data) {
+    const categoryCounts = data.reduce((counts, studio) => {
+        counts[studio.category] = (counts[studio.category] || 0) + 1;
+        return counts;
+    }, {});
+    return sortStudios(data, 'recommended')
+        .sort((a, b) => (categoryCounts[b.category] || 0) - (categoryCounts[a.category] || 0))
+        .slice(0, 12);
+}
+
+function getRelaxationSuggestions() {
+    const labels = {
+        category: currentFilterState.category !== 'all' ? (filterLabelMap[currentFilterState.category] || currentFilterState.category) : '',
+        subFilter: currentFilterState.subFilter !== 'all' ? (filterLabelMap[currentFilterState.subFilter] || currentFilterState.subFilter) : '',
+        city: currentFilterState.city !== 'all' ? currentFilterState.city : '',
+        area: currentFilterState.area !== 'all' ? currentFilterState.area : '',
+        searchQuery: currentFilterState.searchQuery ? `キーワード「${currentFilterState.searchQuery}」` : ''
+    };
+    currentFilterState.quickFilters.forEach(key => {
+        labels[`quick:${key}`] = filterLabelMap[key] || key;
+    });
+    const fallbackOrder = [
+        ...currentFilterState.quickFilters.map(key => `quick:${key}`),
+        'area', 'subFilter', 'category', 'city', 'searchQuery'
+    ];
+    const candidates = [...new Set([...recentFilterChanges].reverse().concat(fallbackOrder))];
+    return candidates
+        .filter(key => labels[key])
+        .map(key => ({ key, label: labels[key], count: getFilteredStudios(key).length }))
+        .filter(item => item.count > 0)
+        .slice(0, 3);
+}
+
+function bindRelaxationActions(scope) {
+    scope.querySelectorAll('[data-relax-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+            const key = button.getAttribute('data-relax-filter');
+            if (key === 'category') document.querySelector('.category-btn[data-category="all"]')?.click();
+            else if (key === 'subFilter') document.querySelector('.sub-btn[data-filter="all"]')?.click();
+            else if (key === 'city') document.querySelector('.city-btn[data-city="all"]')?.click();
+            else if (key === 'area') {
+                currentFilterState.area = 'all';
+                scheduleApplyFilters();
+            } else if (key === 'searchQuery') {
+                currentFilterState.searchQuery = '';
+                syncSearchInputs('');
+                scheduleApplyFilters();
+            } else if (key?.startsWith('quick:')) {
+                document.querySelector(`[data-quick-filter="${key.slice(6)}"]`)?.click();
+            }
+        });
+    });
+}
+
+/**
+ * Applies the current filter state to the studios data
+ */
+function applyFilters() {
+    rememberFilterChanges();
+    const allMatches = getFilteredStudios();
+    const initial = isInitialFilterState();
+    const filtered = initial
+        ? getInitialFeaturedStudios(allMatches)
+        : sortStudios(allMatches, currentFilterState.sort);
 
     runSafely('renderStudios(applyFilters)', () => renderStudios(filtered));
-    runSafely('updateResultsMeta(applyFilters)', () => updateResultsMeta(filtered));
+    runSafely('updateResultsMeta(applyFilters)', () => updateResultsMeta(filtered, { initial, totalCount: allMatches.length }));
 }
 
 function sortStudios(data, sortKey) {
@@ -3342,7 +3505,7 @@ function sortStudios(data, sortKey) {
     }
 }
 
-function updateResultsMeta(filtered) {
+function updateResultsMeta(filtered, options = {}) {
     const resultsZone = document.getElementById('results-zone');
     const summary = document.getElementById('results-summary');
     const chipContainer = document.getElementById('active-filter-chips');
@@ -3371,9 +3534,7 @@ function updateResultsMeta(filtered) {
     if (currentFilterState.searchQuery) activeChips.push(`"${currentFilterState.searchQuery}"`);
 
     const isUsingSearch = activeChips.length > 0 || currentFilterState.searchQuery.length > 0;
-    if (resultsZone) {
-        resultsZone.hidden = !isUsingSearch;
-    }
+    if (resultsZone) resultsZone.hidden = false;
 
     if (summary) {
         const scopeParts = [];
@@ -3386,7 +3547,9 @@ function updateResultsMeta(filtered) {
         const lowCountHint = filtered.length > 0 && filtered.length <= 2
             ? ' 少ないときは条件を広げると見つけやすくなります。'
             : '';
-        summary.textContent = `${filtered.length}件表示中。${scopeText}で、自分に合う学びを選ぶための対象・料金・体験・通いやすさを確認できます。${lowCountHint}`;
+        summary.textContent = options.initial
+            ? `掲載数の多いジャンルと比較情報が揃った教室から${filtered.length}件を表示しています。条件を選ぶと全国の掲載${options.totalCount || filtered.length}件から絞り込めます。`
+            : `${filtered.length}件表示中。${scopeText}で、自分に合う学びを選ぶための対象・料金・体験・通いやすさを確認できます。${lowCountHint}`;
     }
 
     const sortExplainMap = {
@@ -3472,10 +3635,12 @@ function updateResultsMeta(filtered) {
         const shouldShow = activeChips.length > 0 || currentFilterState.searchQuery.length > 0;
         finderResultsCta.hidden = !shouldShow;
         if (shouldShow) {
-            if (finderResultsCount) finderResultsCount.textContent = `該当する教室 ${filtered.length}件`;
-            finderResultsCtaBtn.textContent = '検索結果を見る';
+            if (finderResultsCount) finderResultsCount.textContent = filtered.length > 0
+                ? `該当する教室 ${filtered.length}件`
+                : '条件を1つ広げると候補があります';
+            finderResultsCtaBtn.textContent = filtered.length > 0 ? '検索結果を見る' : '広げ方を見る';
         } else {
-            if (finderResultsCount) finderResultsCount.textContent = '該当する教室 0件';
+            if (finderResultsCount) finderResultsCount.textContent = `${options.totalCount || filtered.length}件掲載中`;
             finderResultsCtaBtn.textContent = '検索結果を見る';
         }
     }
