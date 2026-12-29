@@ -870,7 +870,7 @@ function getTrialStatus(studio) {
         studio.trial || ''
     ].join(' ');
 
-    if (/無料体験/.test(text)) return '無料体験あり';
+    if (/無料(?:プログラミング)?体験/.test(text)) return '無料体験あり';
     if (/体験|見学/.test(text)) return '体験案内あり';
     return '体験案内の記載なし';
 }
@@ -2570,7 +2570,8 @@ function matchesQuickFilter(studio, filterKey) {
         case 'preschool':
             return /幼児|未就学|ベビー|園児|年少|年中|年長|1歳|2歳|3歳|4歳|5歳|6歳|Baby/.test(text);
         case 'free_trial':
-            return /無料体験/.test(text);
+            // Match the same listing evidence as the trial badge; checkpoints alone are not evidence of availability.
+            return getTrialStatus(studio) === '無料体験あり';
         case 'weekend':
             return hasWeekendOpen(studio);
         case 'female_teacher':
